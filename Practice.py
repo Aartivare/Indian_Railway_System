@@ -516,21 +516,172 @@ import datetime
 # print("Formatted :", now.strftime("%A, %d %B %Y, %I:%M: %p"))
 
 
-class myclass:
-    total_students = 6
+# class myclass:
+#     total_students = 6
 
-    def __init__(self,name,age):
-        self.name =name
-        self.age =age
-    def info(self):
-        print(f"{self.name} is {self.age}years old!")
-std1=myclass("Venna",27)
-std2=myclass("Aarti",28)
+#     def __init__(self,name,age):
+#         self.name =name
+#         self.age =age
+#     def info(self):
+#         print(f"{self.name} is {self.age}years old!")
+# std1=myclass("Venna",27)
+# std2=myclass("Aarti",28)
 
-print(std1.age)
-print(std2.name)
-print(std1.info())
-print(std2.total_students)
-print(std1.total_students)
-print(myclass.total_students)
+# print(std1.age)
+# print(std2.name)
+# print(std1.info())
+# print(std2.total_students)
+# print(std1.total_students)
+# print(myclass.total_students)
 
+
+# Exception Handling: 
+
+# class InvalidAgeError(Exception):
+#     pass
+# def register_voter(age):
+#     if age < 18:
+#         raise InvalidAgeError("Age must be 18 or above to register ")
+#     print("Voter registered successfully ")
+
+# try:
+#     register_voter(15)
+# except InvalidAgeError as e :
+#     print("Registration Failed:",e)
+
+
+# class NegativeValueError(Exception):
+#     def __init__(self,value,message= "Negative values are not allowed "):
+#         self.value=value
+#         self.message=message
+#         super().__init__(f"{message}:{value}")
+
+# def square_root(x):
+#         if x <0:
+#             raise NegativeValueError(x)
+#         return x **0.5
+
+# try:
+#         result =square_root(-25)
+# except NegativeValueError as e:
+#         print(f"Error:{e},Value:{e.value}")
+
+
+
+
+# class InvalidNameLimitError(Exception):
+#     pass
+# def Name_Limit(name):
+#     if len(name) >25:
+#          raise InvalidNameLimitError("Name limit should be less than 25 ")
+#     print("Name Successfully added ")
+
+# try:
+#     Name_Limit("AartiVare")
+# except InvalidNameLimitError as e:
+#     print("Name Limit Exceeded:",e)
+
+
+# class BankingError(Exception):
+#     pass
+
+# class InsufficientFundsError(BankingError):
+#     def __init__(self,balance,withdraw_amount):
+#         self.balance =balance
+#         self.withdraw_amount = withdraw_amount
+#         super().__init__(f"Balance:₹{balance},Withdrawal:₹{withdraw_amount}")
+
+# class InvalidAccountError(BankingError):
+#     pass
+
+# def withdraw(balance,amount):
+#     if balance<amount:
+#         raise InsufficientFundsError(balance,amount)
+#     print("Withdrawal Successful")
+
+# try:
+#     withdraw(500,2000)
+# except BankingError as e:
+#     print("Bank Error :",e)
+
+
+# class DatavalidationError(Exception):
+#     pass
+# def convert_data(value):
+#     try:
+#         return int(value)
+#     except ValueError as e:
+#         raise DatavalidationError("Conversion failed") from e 
+
+# try:
+#     convert_data("abc")
+# except DatavalidationError as e :
+#     print("Custom Exception:",e)
+#     print("Original Cause:",e.__cause__)
+
+
+# import logging
+
+# logging.basicConfig(level=logging.ERROR)
+
+# class FileProcessingError(Exception):
+#     def __init__(self, filename,msg):
+#         self.filename =filename
+#         super().__init__(f"{msg} |  File:{filename}")
+
+# def process_file(name):
+#     try:
+#         with open(name,'r') as f:
+#             return f.read()
+#     except FileNotFoundError as e :
+#         logging.error(f"File not found:{name}")
+#         raise FileProcessingError(name,"Unable to process file") from e 
+
+# try:
+#     process_file("data.txt")
+# except FileProcessingError as e: 
+#     print("Caught Custom exception:",e)
+
+
+# class EcommerceError(Exception): pass
+# class PaymentFailedError(EcommerceError): pass
+# class OutOfStockError(EcommerceError):pass
+# class InvalidCouponError(EcommerceError): pass
+
+# def place_order(item,stock,coupon=None):
+#     if stock <=0:
+#         raise OutOfStockError(f"{item} is out of stock")
+#     if coupon and coupon!="Discount50":
+#         raise InvalidCouponError(f"Coupon {coupon} is invalid")
+#     if not process_payment():
+#         raise PaymentFailedError("Payment could not be completed")
+#     print("Order Placed Successfully")
+
+# def process_payment():
+#     import random
+#     return random.choice([True,False])
+
+# try:
+#     place_order("Laptop",stock=10,coupon="SAVE20")
+# except EcommerceError as e :
+#     print("Order Error",e)
+
+class ValidationError(Exception): pass
+class MissingFieldError(Exception): pass
+class InvalidEmailError(Exception): pass
+
+def validate_user(user):
+    errors=[]
+    if not user.get("name"):
+        errors.append(MissingFieldError("Missing Name "))
+    if "@" not in user.get("email",""):
+        errors.append(InvalidEmailError("Invalid Email Format"))
+    if errors:
+        raise ExceptionGroup("Validation failed",errors)
+
+try:
+    validate_user({"email":"userexample.com"})
+except* MissingFieldError as e:
+    print("Missing Field Errors:",e)
+except* InvalidEmailError as e :
+    print("Invalid email Errors:",e )
