@@ -124,7 +124,24 @@
 # print(smallest)
 
 
+import requests
+from bs4 import BeautifulSoup
 
+# Use the specific page containing the "customers" table
+url = "https://w3schools.com"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, "html.parser")
+
+table = soup.find("table", id="customers")
+
+if table:
+    rows = table.find_all("tr")
+    for row in rows:
+        cells = row.find_all(["th", "td"])
+        data = [cell.text.strip() for cell in cells]
+        print(data)
+else:
+    print("Table not found.")
 
 
 

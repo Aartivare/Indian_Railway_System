@@ -84,6 +84,62 @@
 
 
 
+class LoginSystem:
+    def __init__(self):
+        # Store users as {username: password}
+        self.users = {"admin": "1234"}
+        self.attempts = 0
+        self.is_locked = False
+
+    def register(self, username, password):
+        if username in self.users:
+            print("Error: Username already exists!")
+        else:
+            self.users[username] = password
+            print(f"User '{username}' registered successfully!")
+
+    def login(self, username, password):
+        # Scenario 1: Account is locked
+        if self.is_locked:
+            print("Account Locked! Too many wrong attempts.")
+            return
+
+        # Scenario 2: User does not exist
+        if username not in self.users:
+            print("Login Failed: User not found.")
+            return
+
+        # Scenario 3: Correct password
+        if self.users[username] == password:
+            print(f"Success! Welcome, {username}.")
+            self.attempts = 0  # Reset attempts
+        
+        # Scenario 4: Wrong password
+        else:
+            self.attempts += 1
+            print(f"Wrong password! Attempt {self.attempts} of 3.")
+            
+            if self.attempts >= 3:
+                self.is_locked = True
+                print("Account has been LOCKED.")
+
+
+# --- Testing the Login Scenarios ---
+app = LoginSystem()
+
+# 1. Register a new user
+app.register("john", "pass123")
+
+# 2. Try logging in with a non-existent user
+app.login("mike", "0000")
+
+# 3. Try logging in with the wrong password 3 times (triggers lockout)
+app.login("john", "wrong1")
+app.login("john", "wrong2")
+app.login("john", "wrong3")
+
+# 4. Try logging in with the right password AFTER being locked out
+app.login("john", "pass123")
 
 
 
